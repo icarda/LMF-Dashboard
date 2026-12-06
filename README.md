@@ -4,12 +4,12 @@
     <td>
       <h1>LMF Selection Index Dashboard</h1>
       <p>An R Shiny application for analyzing forage accessions evaluated by the Low-Methane Forages (LMF) project. It supports accession ranking using methane intensity and digestibility data, aggregating with either BLUEs or arithmetic means.</p>
-      <p><a href="https://alliancebioversityciat.org/projects/low-methane-forages-lmf">LMF Project Website</a></p>
+      <p><a href="https://alliancebioversityciat.org/projects/low-methane-forages-lmf" target="_blank">LMF Project Website</a></p>
     </td>
   </tr>
 </table>
 
-## Dashboard
+## Dashboard Screenshots
 
 <table>
   <tr>
@@ -22,7 +22,7 @@
   </tr>
 </table>
 
-## Main features
+## Main Features
 
 - Import CSV or Excel trial data and map the required columns.
 - Calculate accession estimates using BLUEs or arithmetic means.
@@ -30,11 +30,11 @@
 - Review interactive plots, diagnostics, trial connectivity, and potential outliers.
 - Export ranked results and diagnostics to a multi-sheet Excel workbook.
 
-## Run the application
+## Run the Application
 
-Install R and RStudio, open the app's main R file, and select **Run App**. The application checks for and installs required packages at startup. See the [User Manual](User%20Manual.Rmd) for data requirements and workflow details.
+Install R and RStudio, open the app's main R file, and select **Run App**. The application checks for and installs required packages at startup. See the [User Manual](help.html) for data requirements and workflow details.
 
-## Project overview
+## Project Overview
 
 The LMF project identifies and develops high-yielding, nutritious, drought-tolerant forages that can also help reduce livestock methane emissions. Learn more on the [project website](https://alliancebioversityciat.org/projects/low-methane-forages-lmf).
 
