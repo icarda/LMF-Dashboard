@@ -4,7 +4,6 @@
     <td>
       <h1>LMF Selection Index Dashboard</h1>
       <p>An R Shiny application for analyzing forage accessions evaluated by the Low-Methane Forages (LMF) project. It supports accession ranking using methane intensity and digestibility data, aggregating with either BLUEs or arithmetic means.</p>
-      <p><a href="https://alliancebioversityciat.org/projects/low-methane-forages-lmf" target="_blank">LMF Project Website</a></p>
     </td>
   </tr>
 </table>
@@ -34,9 +33,9 @@
 
 Use the [online dashboard](http://54.185.84.63:3838/lmf/) directly in your browser, or run it locally by installing R and RStudio, opening the app.R file, and selecting **Run App**. The application checks for and installs required packages at startup. See the [User Manual](http://54.185.84.63:3838/lmf/help.html) for data requirements and workflow details.
 
-## Project Overview
+## LMF Project Overview
 
-The project aims to identify and/or develop high-yielding, nutritive, and drought-tolerant forages that not only improve animal productivity but also decrease enteric methane (CH4) emissions due to enrichment with certain plant compounds that exhibit anti-methanogenic properties. Specifically, the project aims to (i) screen existing forages from CGIAR Genebanks for low-methane production; and (ii) identify accessions/cultivars with significant levels of anti-methanogenic compounds (AMCs) that lower CH4 production. Learn more on the [project website](https://alliancebioversityciat.org/projects/low-methane-forages-lmf).
+The project aims to identify and/or develop high-yielding, nutritive, and drought-tolerant forages that not only improve animal productivity but also decrease enteric methane (CH4) emissions due to enrichment with certain plant compounds that exhibit anti-methanogenic properties. Specifically, the project aims to (i) screen existing forages from CGIAR Genebanks for low-methane production; and (ii) identify accessions or cultivars with significant levels of anti-methanogenic compounds (AMCs) that lower CH4 production. Learn more on the [project website](https://alliancebioversityciat.org/projects/low-methane-forages-lmf).
 
 <p align="center">
   <img src="assets/lmf-general-illustration.png" alt="Overview of the Low-Methane Forages project" width="100%">
