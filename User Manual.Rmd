@@ -28,7 +28,7 @@ The Low-Methane Forages (LMF) Selection Index Dashboard is an R Shiny applicatio
 - Export ranked results classified in all groups as a multi-sheet Excel workbook
 
 ```{r screenshot_1, out.width="100%", fig.cap="LMF Selection Index Dashboard interface"}
-knitr::include_graphics("screenshot_1.png")
+knitr::include_graphics("assets/screenshot_1.png")
 ```
 
 ---
@@ -202,7 +202,7 @@ The Diagnostics tab provides comprehensive data quality assessment:
 - **Reference Control Verification:** Checks whether the control accession is present in all trials
 
 ```{r screenshot_2, out.width="100%", fig.cap="BLUEs model diagnostics: variance components, average LSD, residual plots, and outlier detection by trait."}
-knitr::include_graphics("screenshot_2.png")
+knitr::include_graphics("assets/screenshot_2.png")
 ```
 
 ---
