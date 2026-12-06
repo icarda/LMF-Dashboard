@@ -1,0 +1,257 @@
+---
+title: "LMF Selection Index Dashboard - User Manual"
+author: "CGIAR - ICARDA: version 0.2.0 (beta)"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    theme: flatly
+    highlight: tango
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+```
+
+## Overview
+
+The Low-Methane Forages (LMF) Selection Index Dashboard is an R Shiny application that enables researchers to:
+
+- Upload raw multi-trial accession data (CSV or Excel)
+- Compute run-adjusted trait estimates using **BLUEs** (mixed models) or arithmetic means
+- Classify accessions by methane intensity and digestibility categories
+- Calculate weighted composite selection scores across **five** selection approaches simultaneously
+- Visualize accession distribution with an interactive scatter plot (hover for accession details)
+- Detect outliers based on BLUEs model residuals with diagnostic plots
+- Assess trial connectivity to verify experimental design adequacy
+- Export ranked results classified in all groups as a multi-sheet Excel workbook
+
+```{r screenshot_1, out.width="100%", fig.cap="LMF Selection Index Dashboard interface"}
+knitr::include_graphics("screenshot_1.png")
+```
+
+---
+
+## Running the Application
+
+Before running the application, ensure that both R and RStudio are installed on your computer. No additional package installation or configuration is required. Simply open the main R file in RStudio and click Run App. On the first run, the application will automatically check for any required R packages and install those that are missing. Once the application launches in your web browser, upload your dataset, map the required columns if prompted, configure the desired thresholds and weights, and click **Run Analysis** to calculate the selection index, populate each selection category (displayed as separate sub-tabs), rank entries within each category, and generate the associated visualizations, diagnostics, and downloadable results.
+
+---
+
+## Step-by-Step Workflow
+
+### 1. Upload Data
+
+Click **"Upload Data File"** and select a CSV, or Excel file (max 50 MB). The file should contain one row per observation with columns for accession ID, trial/run ID, and numerical or categorical traits.
+
+After upload, a preview of all rows appears in the **Data Preview** tab with pagination (10 rows per page by default).
+
+### 2. Map Columns
+
+The **▼ Column Mapping** section appears after upload. Assign the following roles:
+
+| Field | Description | Required |
+|:------|:------------|:---------|
+| Accession ID Column | Unique sample genotype identifier | Yes |
+| Trial/Run ID Column | Experimental run identifier | No (assumes single trial if omitted) |
+| CH4 Intensity Column | Methane intensity (ml CH4/g TDDM) | Yes |
+| TDDM Column | Truly Digested Dry Matter (%) | Yes |
+| CH4 8h Column | CH4% after 8h incubation | No |
+| CH4 24h Column | CH4% after 24h incubation | No |
+| Grouping Columns | Categorical variables for visualization (e.g., Functional Group) | No |
+| Additional Columns | Extra numeric columns for visualization only (e.g., Biomass) | No |
+
+**Auto-detection:** Column names are auto-detected by pattern matching (e.g., columns containing "accession", "trial", "CH4", "TDDM" in their names are pre-selected automatically).
+
+**Trial ID is optional:** If your data is already pre-aggregated (one row per accession) or has no trial structure, leave the Trial/Run ID blank. The app will treat all records as belonging to a single trial.
+
+Click **"Confirm Mapping"** to validate and lock in the mapping. The section collapses automatically after confirmation. Click the ▶ header to re-expand if needed.
+
+### 3. Run Analysis
+
+Click **"Run Analysis"**. The pipeline executes:
+
+1. **Aggregation:** Computes accession-level estimates (BLUEs by default, or arithmetic mean)
+2. **Classification:** Assigns CH4 Intensity and TDDM categories based on configured thresholds
+3. **Scoring:** Calculates Z-scores, composite scores, and competition rankings for all 5 approaches
+4. **Diagnostics:** Generates CV%, variance components, outlier detection, trial connectivity, and data quality metrics
+
+The **"Download Excel"** button appears after analysis completes.
+
+### 4. Review Results
+
+Switch between tabs in the main panel:
+
+- **Data Preview:** Full uploaded dataset with pagination (10 rows per page)
+- **Selection Results:** Five sub-tabs (Category 1a, 1b, 2, 3, and 4) showing ranked accessions with standardized column names
+- **Scatter Plot:** Interactive TDDM vs CH4 Intensity plot with threshold lines, sector labels showing category names and counts, hover tooltips showing accession details
+- **Diagnostics:** Dataset summary, CV% table, variance components chart, average LSD, residual diagnostic plots, outlier table, trial connectivity, and reference control verification
+
+### 5. Export Results
+
+Click **"Download Excel"** to generate a multi-sheet workbook containing:
+
+- One sheet per selection approach (Category_1a, Category_1b, Category_2, Category_3, and Category_4) ranked by Overall_Rank
+- All_Estimates sheet with all accessions and computed indicators
+- Configuration sheet (all analysis settings used)
+- Diagnostics sheet (quality metrics)
+
+---
+
+## Configuration Settings
+
+Expand the **▶ Configuration** section in the sidebar to adjust:
+
+| Setting | Default | Description |
+|:--------|:--------|:------------|
+| Aggregation Method | BLUEs | BLUEs (mixed model, run-adjusted) or Arithmetic Mean |
+| CH4 Low Threshold | 35% | Decrease % cutoff for "Low" CH4 Intensity category (compare to the reference baseline average) |
+| CH4 Medium Threshold | 20% | Decrease % cutoff for "Medium" CH4 Intensity category (compare to the reference baseline average) |
+| TDDM High Cutoff | 60% | Threshold for "High" TDDM category |
+| Reference Baseline | 10% | Top N% of accessions used to compute baseline |
+| Reference Control ID | (select from data) | Check accession for benchmarking |
+| Score Weights | varies | W1(CH4 Intensity) and W2(TDDM) per approach |
+
+The **Configuration section is collapsed by default** — click the ▶ header to expand it. Changes to any setting automatically trigger recalculation.
+
+---
+
+## Selection Approaches
+
+The dashboard computes **five** selection approaches simultaneously:
+
+| Approach | CH4 Filter | TDDM Filter | Default Weights |
+|:---------|:-----------|:------------|:----------------|
+| Category 1a | Low | High | W1=2, W2=1 |
+| Category 1b | Medium | High | W1=2, W2=1 |
+| Category 2 | Not High | Not High | W1=1, W2=0 |
+| Category 3 | High | High | W1=1, W2=2 |
+| Category 4 | High | Not High | W1=1, W2=1 |
+
+**Composite Score** = W1 × Z_Score_CH4 + W2 × Z_Score_TDDM
+
+Accessions are ranked within each approach by Composite Score (descending, highest = rank 1).
+
+**Note:** Z-scores are computed across the entire dataset to preserve true variation between individuals and maintain real differences when calculating the weighted composite score.
+
+---
+
+## Key Formulas
+
+| Metric | Formula |
+|:-------|:--------|
+| Reference Baseline Avg | Mean of top N% CH4 Intensity values |
+| CH4 Decrease % | ((Baseline_Avg − CH4) / Baseline_Avg) × 100 |
+| Z_Score_CH4 | −1 × (CH4 − mean_all) / sd_all |
+| Z_Score_TDDM | (TDDM − mean_all) / sd_all |
+| Benchmark vs Control | ((Control_CH4 − Accession_CH4) / Control_CH4) × 100 |
+| CH4_8h Reduction % | ((mean_all_8h − Accession_8h) / mean_all_8h) × 100 |
+| CV% | 100 × SD / |mean| (within accession × trial groups) |
+
+**Note:** Z_Score_CH4 is negated because lower methane intensity is desirable. Accessions with lower CH4 receive higher (more positive) Z-scores.
+
+---
+
+## Aggregation Methods
+
+### BLUEs (Default)
+
+Best Linear Unbiased Estimates from a mixed model:
+
+$$\text{trait} \sim \text{Accession (fixed)} + (1 | \text{Trial})$$
+
+BLUEs remove trial/run effects, providing cleaner rankings that reflect true biological differences rather than confounded run variation. When BLUEs is selected, the app also computes:
+
+- Variance components (% attributed to Accession, Trial, and Residual)
+- Average LSD for pairwise comparisons
+- Outlier detection based on model residuals
+- Residual diagnostic plots (histogram + residuals vs fitted) per trait
+
+### Arithmetic Mean
+
+Simple mean per accession across all observations. Appropriate when observations are collected under homogeneous conditions, when data is pre-aggregated (one row per accession), or when the mixed model assumptions are not met.
+
+---
+
+## Scatter Plot
+
+The scatter plot tab provides an interactive visualization:
+
+- **Interactive hover:** Hover over any dot to see the Accession ID, TDDM value, CH4 Intensity, and colour variable
+- **Sector annotations:** Each of the sectors is labeled with its category name and count (e.g., "Cat 1a (n=7)")
+- **Threshold lines:** Dashed lines with value labels showing the exact cutoff values (e.g., "TDDM = 60 mg/g")
+- **Colour variable:** Select any mapped variable to colour the points (default: None)
+- **Size variable:** Select any numeric variable to scale dot sizes (range: 3-10px for dense plots)
+- **Download Plot:** Exports a high-resolution PNG (300 DPI, 10x8 inches) with marginal density curves
+
+---
+
+## Diagnostics
+
+The Diagnostics tab provides comprehensive data quality assessment:
+
+- **Dataset Summary:** Record counts, unique accessions/trials, observations per accession (min/median/max)
+- **Missing Values:** Count of NA/blank values per mapped trait
+- **CV% Table:** Technical-replicate coefficient of variation per trait (mean, median, SD, Q90)
+- **Variance Components:** 100% stacked column chart showing % of variance from Accession, Trial, and Residual per trait (BLUEs only)
+- **Average LSD:** Least Significant Difference for pairwise comparisons per trait (BLUEs only)
+- **Residual Diagnostics:** Tabbed display with residual histogram and residuals-vs-fitted plot for each trait (BLUEs only)
+- **Outlier Detection:** Table of observations with |standardized residual| > 3, exportable to Excel (BLUEs only)
+- **Trial Connectivity:** Verifies that trials share common accessions. Shows heatmap of shared accessions between trial pairs and flags disconnected pairs
+- **Reference Control Verification:** Checks whether the control accession is present in all trials
+
+```{r screenshot_2, out.width="100%", fig.cap="BLUEs model diagnostics: variance components, average LSD, residual plots, and outlier detection by trait."}
+knitr::include_graphics("screenshot_2.png")
+```
+
+---
+
+## Output Column Order
+
+Selection results tables and exported Excel sheets follow a standardized column order:
+
+1. Accession_ID
+2. Grouping columns (e.g., Taxonomic_Name, Functional_Group)
+3. Main trait columns (CH4_Intensity, TDDM, CH4_8h, CH4_24h)
+4. CH4_Decrease_Pct
+5. Benchmark_vs_Control
+6. CH4_Category
+7. TDDM_Category
+8. Z_Score_CH4
+9. Z_Score_TDDM
+10. Composite_Score
+11. Overall_Rank
+12. CH4_8h_Reduction_Pct
+13. CH4_24h_Reduction_Pct
+
+All columns are renamed to standard names regardless of the original column names in the uploaded file.
+
+---
+
+## Tips
+
+- Use **BLUEs** when data has multiple trials/runs - this removes run effects from rankings
+- If data is pre-aggregated (one row per accession), use **Arithmetic Mean** or leave Trial ID blank
+- The scatter plot colour/size selectors default to "None" — select a variable to map aesthetics
+- Click **"Download Plot"** in the Scatter Plot tab to save a publication-quality PNG with marginal density curves
+- The **Reference Control ID** dropdown is populated from your data's unique accession IDs after mapping
+- Outlier table can be exported to Excel using the button above the table in the Diagnostics tab
+- The app auto-detects column names containing "accession", "trial", "CH4", "TDDM" patterns
+
+---
+
+## Troubleshooting
+
+| Issue | Solution |
+|:------|:---------|
+| All accessions in one category | Verify CH4 Intensity and TDDM columns are correctly mapped in the column mapping section |
+| BLUEs computation fails | Ensure data has multiple trials per accession (≥2 runs); for single-trial data use Arithmetic Mean |
+| Plot not rendering | Use browser mode, not RStudio viewer pane |
+| Download Excel button not visible | Run the analysis first - the button appears after analysis completes |
+| "Boundary (singular) fit" warning | Normal for traits with low trial variance - results still valid |
+| Trial connectivity warning | Some trials don't share accessions - consider if BLUEs estimates are reliable |
+
+---
+
+*Developed for the CGIAR Low-Methane Forages (LMF) Project - ICARDA*
