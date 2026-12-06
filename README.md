@@ -32,11 +32,11 @@
 
 ## Run the Application
 
-Install R and RStudio, open the app's main R file, and select **Run App**. The application checks for and installs required packages at startup. See the [User Manual](help.html) for data requirements and workflow details.
+Use the [online dashboard](http://54.185.84.63:3838/lmf/) directly in your browser, or run it locally by installing R and RStudio, opening the app.R file, and selecting **Run App**. The application checks for and installs required packages at startup. See the [User Manual](http://54.185.84.63:3838/lmf/help.html) for data requirements and workflow details.
 
 ## Project Overview
 
-The LMF project identifies and develops high-yielding, nutritious, drought-tolerant forages that can also help reduce livestock methane emissions. Learn more on the [project website](https://alliancebioversityciat.org/projects/low-methane-forages-lmf).
+The project aims to identify and/or develop high-yielding, nutritive, and drought-tolerant forages that not only improve animal productivity but also decrease enteric methane (CH4) emissions due to enrichment with certain plant compounds that exhibit anti-methanogenic properties. Specifically, the project aims to (i) screen existing forages from CGIAR Genebanks for low-methane production; and (ii) identify accessions/cultivars with significant levels of anti-methanogenic compounds (AMCs) that lower CH4 production. Learn more on the [project website](https://alliancebioversityciat.org/projects/low-methane-forages-lmf).
 
 <p align="center">
   <img src="assets/lmf-general-illustration.png" alt="Overview of the Low-Methane Forages project" width="100%">
