@@ -1,14 +1,13 @@
-<p align="center">
-  <img src="assets/lmf-logo.png" alt="Low-Methane Forages project logo" width="180">
-</p>
-
-# LMF Selection Index Dashboard
-
-An R Shiny application for analyzing forage accessions evaluated by the Low-Methane Forages (LMF) project. It supports accession ranking using methane intensity and digestibility data, with either BLUEs or arithmetic means for aggregation.
-
-<p align="center">
-  <a href="https://alliancebioversityciat.org/projects/low-methane-forages-lmf">LMF Project Website</a>
-</p>
+<table>
+  <tr>
+    <td><img src="assets/lmf-logo.png" alt="Low-Methane Forages project logo" width="180"></td>
+    <td>
+      <h1>LMF Selection Index Dashboard</h1>
+      <p>An R Shiny application for analyzing forage accessions evaluated by the Low-Methane Forages (LMF) project. It supports accession ranking using methane intensity and digestibility data, aggregating with either BLUEs or arithmetic means.</p>
+      <p><a href="https://alliancebioversityciat.org/projects/low-methane-forages-lmf">LMF Project Website</a></p>
+    </td>
+  </tr>
+</table>
 
 ## Dashboard
 
@@ -40,5 +39,5 @@ Install R and RStudio, open the app's main R file, and select **Run App**. The a
 The LMF project identifies and develops high-yielding, nutritious, drought-tolerant forages that can also help reduce livestock methane emissions. Learn more on the [project website](https://alliancebioversityciat.org/projects/low-methane-forages-lmf).
 
 <p align="center">
-  <img src="assets/lmf-project-overview.png" alt="Overview of the Low-Methane Forages project" width="100%">
+  <img src="assets/lmf-general-illustration.png" alt="Overview of the Low-Methane Forages project" width="100%">
 </p>
